@@ -2,256 +2,360 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🚀 Guía de Introducción Tecnológica — MB360</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>🚀 Curso IA — MB360</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap');
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* Rotate prompt for mobile */
+    .rotate-prompt {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #0a0a0f;
+      color: #fff;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 40px;
+    }
+    .rotate-prompt .icon {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      animation: rotate-phone 2s ease-in-out infinite;
+    }
+    .rotate-prompt h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #c0c0d0;
+      max-width: 280px;
+      line-height: 1.5;
+    }
+    .rotate-prompt p {
+      font-size: 0.85rem;
+      color: #606070;
+      margin-top: 12px;
+    }
+    @keyframes rotate-phone {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(90deg); }
+    }
+
+    @media (max-width: 768px) and (orientation: portrait) {
+      .rotate-prompt { display: flex; }
+      body > *:not(.rotate-prompt) { display: none; }
+    }
 
     body {
       font-family: 'Inter', -apple-system, sans-serif;
       background: #0a0a0f;
       color: #e0e0e0;
-      line-height: 1.7;
-      scroll-behavior: smooth;
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
     }
 
-    /* Hero */
-    .hero {
+    /* Slide container */
+    .slides {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
       position: relative;
-      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      text-align: center;
-      padding: 40px 20px;
-      overflow: hidden;
+      padding: 5vh 6vw;
+      opacity: 0;
+      transform: scale(0.95);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      overflow-y: auto;
     }
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: url('https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1920&q=80') center/cover;
-      opacity: 0.25;
-      z-index: 0;
+    .slide.active {
+      opacity: 1;
+      transform: scale(1);
+      z-index: 2;
     }
-    .hero::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(10,10,15,0.3) 0%, #0a0a0f 100%);
-      z-index: 1;
+    .slide.prev {
+      opacity: 0;
+      transform: scale(0.95) translateX(-30px);
     }
-    .hero * { position: relative; z-index: 2; }
-    .hero h1 {
-      font-size: clamp(2.5rem, 6vw, 5rem);
-      font-weight: 800;
-      background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+
+    /* Slide content wrapper — 16:9 aspect */
+    .slide-content {
+      max-width: 85vw;
+      width: 100%;
+      max-height: 85vh;
+    }
+
+    .slide h1 {
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+    .slide h1 .gradient {
+      background: linear-gradient(135deg, #00d4ff, #7b2ff7, #ff2d78);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      margin-bottom: 20px;
     }
-    .hero p {
-      font-size: clamp(1rem, 2vw, 1.4rem);
-      color: #a0a0b0;
-      max-width: 700px;
-      margin-bottom: 30px;
-    }
-    .hero .meta {
-      font-size: 0.9rem;
-      color: #606070;
-    }
-    .hero .scroll-down {
-      margin-top: 50px;
-      animation: bounce 2s infinite;
-      font-size: 2rem;
-      color: #606070;
-    }
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(10px); }
-    }
-
-    /* Container */
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* TOC */
-    .toc {
-      background: #12121a;
-      border: 1px solid #22223a;
-      border-radius: 16px;
-      padding: 32px 40px;
-      margin: 60px auto;
-      max-width: 800px;
-    }
-    .toc h2 {
-      font-size: 1.2rem;
-      color: #00d4ff;
-      margin-bottom: 20px;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-    }
-    .toc ol {
-      list-style: none;
-      counter-reset: item;
-    }
-    .toc ol li {
-      counter-increment: item;
-      margin-bottom: 10px;
-    }
-    .toc ol li a {
-      color: #c0c0d0;
-      text-decoration: none;
-      font-size: 1rem;
-      transition: color 0.2s;
-      display: block;
-      padding: 8px 12px;
-      border-radius: 8px;
-    }
-    .toc ol li a::before {
-      content: counter(item) ". ";
-      color: #7b2ff7;
-      font-weight: 700;
-    }
-    .toc ol li a:hover {
-      color: #fff;
-      background: #1a1a2a;
-    }
-
-    /* Sections */
-    .section {
-      margin: 80px auto;
-      max-width: 800px;
-      padding: 0 24px;
-    }
-    .section-number {
-      font-size: 0.8rem;
-      color: #7b2ff7;
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-    .section h2 {
-      font-size: clamp(1.8rem, 4vw, 2.5rem);
+    .slide h2 {
+      font-size: clamp(1.6rem, 3.5vw, 3rem);
       font-weight: 800;
+      margin-bottom: 20px;
       color: #fff;
-      margin-bottom: 24px;
     }
-    .section h3 {
-      font-size: 1.3rem;
+    .slide h3 {
+      font-size: clamp(1rem, 2vw, 1.5rem);
       font-weight: 700;
       color: #00d4ff;
-      margin-top: 32px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
-    .section p {
-      margin-bottom: 16px;
+    .slide p {
+      font-size: clamp(0.9rem, 1.6vw, 1.3rem);
       color: #c0c0d0;
-      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 12px;
     }
-    .section ul, .section ol {
-      margin-bottom: 20px;
+    .slide ul, .slide ol {
+      font-size: clamp(0.85rem, 1.5vw, 1.2rem);
+      color: #c0c0d0;
       padding-left: 24px;
+      margin-bottom: 12px;
     }
-    .section li {
-      margin-bottom: 8px;
-      color: #c0c0d0;
+    .slide li {
+      margin-bottom: 6px;
+      line-height: 1.6;
     }
-    .section strong {
+    .slide strong {
       color: #fff;
     }
 
-    /* Images */
-    .section-img {
-      width: 100%;
-      border-radius: 16px;
-      margin: 32px 0;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    /* Meta / subtitle */
+    .slide .meta {
+      font-size: clamp(0.75rem, 1.1vw, 0.95rem);
+      color: #606070;
+      margin-top: 8px;
     }
-
-    /* Blockquote */
-    blockquote {
-      border-left: 4px solid #7b2ff7;
-      background: #12121a;
-      padding: 20px 24px;
-      margin: 24px 0;
-      border-radius: 0 12px 12px 0;
-      font-style: italic;
-      color: #d0d0e0;
-    }
-    blockquote p { margin-bottom: 0 !important; }
 
     /* Tables */
-    table {
+    .slide table {
       width: 100%;
       border-collapse: collapse;
-      margin: 24px 0;
-      font-size: 0.95rem;
+      margin: 20px 0;
+      font-size: clamp(0.8rem, 1.4vw, 1.1rem);
     }
-    thead {
+    .slide thead {
       background: linear-gradient(135deg, #1a1a3a, #12122a);
     }
-    th {
+    .slide th {
       padding: 12px 16px;
       text-align: left;
       color: #00d4ff;
       font-weight: 600;
       border-bottom: 2px solid #2a2a4a;
     }
-    td {
-      padding: 12px 16px;
+    .slide td {
+      padding: 10px 16px;
       border-bottom: 1px solid #1a1a2a;
       color: #c0c0d0;
     }
-    tr:hover td {
+    .slide tr:hover td {
       background: #12121a;
     }
 
-    /* Code blocks */
-    pre {
-      background: #0e0e16;
-      border: 1px solid #1a1a2a;
-      border-radius: 12px;
-      padding: 20px 24px;
-      overflow-x: auto;
-      margin: 20px 0;
-      font-size: 0.85rem;
-      line-height: 1.5;
+    /* Blockquote */
+    .slide blockquote {
+      border-left: 4px solid #7b2ff7;
+      background: #12121a;
+      padding: 16px 20px;
+      margin: 16px 0;
+      border-radius: 0 12px 12px 0;
+      font-style: italic;
+      color: #d0d0e0;
+      font-size: clamp(0.85rem, 1.4vw, 1.1rem);
     }
-    code {
-      font-family: 'JetBrains Mono', 'Fira Code', monospace;
-      color: #00d4ff;
-    }
-    pre code {
-      color: #c0c0d0;
-    }
+    .slide blockquote p { margin-bottom: 0; }
 
     /* Highlight box */
-    .highlight-box {
+    .slide .highlight-box {
       background: linear-gradient(135deg, #1a1a3a, #12122a);
       border: 1px solid #2a2a4a;
       border-radius: 16px;
-      padding: 24px 32px;
-      margin: 24px 0;
+      padding: 20px 28px;
+      margin: 16px 0;
     }
-    .highlight-box .label {
+    .slide .highlight-box .label {
       color: #7b2ff7;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: clamp(0.7rem, 1vw, 0.85rem);
       text-transform: uppercase;
       letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+    .slide .highlight-box p {
+      margin-bottom: 0;
+      font-size: clamp(0.85rem, 1.4vw, 1.1rem);
+    }
+
+    /* Code blocks */
+    .slide pre {
+      background: #0e0e16;
+      border: 1px solid #1a1a2a;
+      border-radius: 12px;
+      padding: 14px 18px;
+      overflow-x: auto;
+      margin: 12px 0;
+      font-size: clamp(0.7rem, 1.1vw, 0.85rem);
+      line-height: 1.5;
+    }
+    .slide code {
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      color: #00d4ff;
+    }
+    .slide pre code {
+      color: #c0c0d0;
+    }
+
+    /* Slide number indicator */
+    .slide-number {
+      position: fixed;
+      bottom: 24px;
+      right: 32px;
+      font-size: 0.8rem;
+      color: #404050;
+      z-index: 10;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    /* Navigation hint */
+    .nav-hint {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.75rem;
+      color: #404050;
+      z-index: 10;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+    .nav-hint span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-hint .key {
+      background: #1a1a2a;
+      border: 1px solid #2a2a4a;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: #606070;
+    }
+
+    /* Progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #00d4ff, #7b2ff7);
+      z-index: 10;
+      transition: width 0.4s ease;
+    }
+
+    /* Hero special */
+    .slide.hero-slide {
+      text-align: center;
+    }
+    .slide.hero-slide::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1920&q=80') center/cover;
+      opacity: 0.15;
+      z-index: 0;
+    }
+    .slide.hero-slide::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10,10,15,0.2) 0%, #0a0a0f 100%);
+      z-index: 1;
+    }
+    .slide.hero-slide * { position: relative; z-index: 2; }
+
+    /* Badge */
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #00d4ff22, #7b2ff722);
+      border: 1px solid #7b2ff744;
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: clamp(0.6rem, 0.9vw, 0.8rem);
+      font-weight: 600;
+      color: #7b2ff7;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+
+    /* Tagline */
+    .tagline {
+      font-size: clamp(1.1rem, 2vw, 1.6rem);
+      color: #a0a0b0;
+      font-weight: 300;
+      max-width: 700px;
+      margin: 0 auto 20px;
+    }
+
+    /* Layout helpers */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin: 12px 0;
+    }
+    @media (max-width: 600px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+    .two-col .card {
+      background: #12121a;
+      border: 1px solid #1a1a2a;
+      border-radius: 16px;
+      padding: 20px 24px;
+    }
+    .two-col .card h4 {
+      font-size: clamp(0.85rem, 1.3vw, 1.1rem);
+      color: #00d4ff;
       margin-bottom: 8px;
     }
-    .highlight-box p {
+    .two-col .card p {
+      font-size: clamp(0.8rem, 1.2vw, 0.95rem);
       margin-bottom: 0;
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #2a2a4a, transparent);
+      margin: 20px 0;
     }
 
     /* Checklist */
@@ -260,14 +364,10 @@
       padding-left: 0 !important;
     }
     .checklist li {
-      padding: 10px 16px;
+      padding: 8px 14px;
       border: 1px solid #1a1a2a;
       border-radius: 10px;
-      margin-bottom: 8px;
-      transition: background 0.2s;
-    }
-    .checklist li:hover {
-      background: #12121a;
+      margin-bottom: 6px;
     }
     .checklist li::before {
       content: '☐ ';
@@ -275,562 +375,518 @@
       font-weight: 700;
     }
 
-    /* Separator */
-    hr {
-      border: none;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, #2a2a4a, transparent);
-      margin: 60px auto;
-      max-width: 800px;
-    }
+    .centered { text-align: center; }
 
-    /* Footer */
-    .footer {
-      text-align: center;
-      padding: 60px 24px;
-      color: #606070;
-      font-size: 0.9rem;
-      border-top: 1px solid #1a1a2a;
-      max-width: 800px;
-      margin: 0 auto;
+    @media (max-width: 768px) and (orientation: landscape) {
+      .slide { padding: 3vh 4vw; }
+      .slide-content { max-height: 92vh; }
     }
-    .footer strong { color: #a0a0b0; }
-
-    /* Responsive */
-    @media (max-width: 600px) {
-      .toc { padding: 20px; }
-      blockquote { padding: 16px; }
-      pre { padding: 14px; font-size: 0.78rem; }
-      table { font-size: 0.85rem; }
-      th, td { padding: 8px 10px; }
-    }
-
-    /* Animations */
-    .section { opacity: 0; transform: translateY(30px); transition: opacity 0.6s, transform 0.6s; }
-    .section.visible { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
 
-<!-- HERO -->
-<section class="hero">
-  <h1>🚀 Guía de Introducción<br>Tecnológica</h1>
-  <p>Las herramientas que multiplican el trabajo de una agencia de comunicación<br>sin necesidad de saber programar.</p>
-  <div class="meta">
-    <strong>Para:</strong> Equipo MB360 — Agencia de Comunicación Estratégica<br>
-    <strong>Por:</strong> Curro + Hermes (Agente de IA) · Julio 2026
-  </div>
-  <div class="scroll-down">⬇</div>
-</section>
-
-<!-- TOC -->
-<div class="toc">
-  <h2>📋 Índice</h2>
-  <ol>
-    <li><a href="#sec-1">¿Qué es un agente de IA?</a></li>
-    <li><a href="#sec-2">Markdown — El idioma universal</a></li>
-    <li><a href="#sec-3">HTML — Powerpoints que se ven en todos sitios</a></li>
-    <li><a href="#sec-4">Obsidian — La memoria de la agencia</a></li>
-    <li><a href="#sec-5">Telegram — WhatsApp con superpoderes</a></li>
-    <li><a href="#sec-6">Automatizaciones — Que el ordenador trabaje solo</a></li>
-    <li><a href="#sec-7">Flujo de trabajo integrado</a></li>
-    <li><a href="#sec-8">Primeros pasos — Por dónde empezar</a></li>
-  </ol>
+<div class="rotate-prompt">
+  <div class="icon">📱</div>
+  <h2>Gira el móvil en horizontal</h2>
+  <p>Esta presentación está diseñada en formato 16:9<br>para una experiencia óptima en apaisado.</p>
 </div>
 
-<!-- SECTION 1 -->
-<section class="section" id="sec-1">
-  <div class="section-number">Capítulo 1</div>
-  <h2>🤖 ¿Qué es un agente de IA?</h2>
+<div class="progress-bar" id="progress-bar"></div>
 
-  <img class="section-img" src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&q=80" alt="AI Agent concept" loading="lazy">
+<div class="slides" id="slides">
 
-  <h3>Definición sencilla</h3>
-
-  <p>Un agente de IA es como un <strong>recepcionista de hotel</strong>. Tú llegas y le pides algo:</p>
-
-  <blockquote>
-    <p><strong>Tú:</strong> "Necesito una habitación tranquila, que me despierten a las 7:00, un taxi a las 8:30, y que manden flores a la habitación 412."</p>
-  </blockquote>
-
-  <p>El recepcionista <strong>no hace todo eso con su propio cuerpo</strong>. Lo que hace es:</p>
-  <ol>
-    <li><strong>Entiende</strong> lo que pides (usa su cerebro)</li>
-    <li><strong>Decide</strong> cómo organizarlo</li>
-    <li><strong>Delega</strong> al botones (sub-agente), llama a cocina (herramienta), usa el sistema de reservas (MCP)</li>
-  </ol>
-
-  <p>El recepcionista es el <strong>agente</strong>. Su cerebro es el <strong>LLM</strong>. Sus herramientas (teléfono, ordenador, sistema de reservas) son las <strong>skills</strong> o <strong>MCPs</strong>. Los empleados a los que da órdenes son los <strong>sub-agentes</strong>.</p>
-
-  <hr>
-
-  <h3>Desglosemos: LLM vs Agente</h3>
-
-  <table>
-    <thead>
-      <tr><th></th><th>Solo un LLM (ChatGPT)</th><th>Agente de IA (con LLM dentro)</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>🧠</td><td>Tiene <strong>cerebro</strong> pero no tiene manos</td><td>Tiene <strong>cerebro + manos + agenda</strong></td></tr>
-      <tr><td>🗣️</td><td>Le dices algo y <strong>responde</strong></td><td>Le dices algo y <strong>lo hace</strong></td></tr>
-      <tr><td>🔧</td><td>No puede tocar nada</td><td>Se conecta a <strong>tus herramientas reales</strong></td></tr>
-      <tr><td>🧩</td><td>Una conversación y se acaba</td><td>Puede <strong>decidir por sí mismo</strong> qué pasos seguir</td></tr>
-      <tr><td>💾</td><td>Se olvida al cerrar la pestaña</td><td>Tiene <strong>memoria</strong> (sabe quién eres, qué hicisteis ayer)</td></tr>
-    </tbody>
-  </table>
-
-  <div class="highlight-box">
-    <div class="label">🧠 El LLM es el cerebro</div>
-    <p>Solo piensa, solo genera texto.</p>
+  <!-- SLIDE 0 — HERO -->
+  <div class="slide hero-slide active" data-index="0">
+    <div class="slide-content centered">
+      <div class="badge">🏆 Nivel Superior</div>
+      <h1>IA que <span class="gradient">ejecuta</span></h1>
+      <p class="tagline">No es un chat. Es un agente. Te explicamos la diferencia.</p>
+      <div class="meta">
+        <strong>Para:</strong> Equipo MB360<br>
+        <strong>Por:</strong> Curro + Hermes · Julio 2026
+      </div>
+    </div>
   </div>
 
-  <div class="highlight-box">
-    <div class="label">🤖 El agente es la persona completa</div>
-    <p>Tiene un cerebro (LLM), manos (skills/tools), ojos (lee archivos, navega por web), agenda (cronjobs), y puede coordinar a otros (sub-agentes).</p>
+  <!-- SLIDE 1 — AGENTE vs LLM -->
+  <div class="slide" data-index="1">
+    <div class="slide-content">
+      <div class="badge">🧠 Concepto clave</div>
+      <h2>Agente ≠ ChatGPT</h2>
+
+      <div class="two-col" style="margin-top: 20px;">
+        <div class="card">
+          <h4>🧠 Solo LLM (ChatGPT)</h4>
+          <p>Tiene cerebro pero no tiene manos. Le pides algo y <strong>responde</strong>, pero no puede hacer nada fuera de la ventana del chat.</p>
+        </div>
+        <div class="card">
+          <h4>🤖 Agente de IA</h4>
+          <p>Tiene <strong>cerebro + manos + agenda</strong>. Le pides algo y <strong>lo hace</strong>: escribe archivos, envía emails, busca información, programa recordatorios.</p>
+        </div>
+      </div>
+
+      <div class="highlight-box" style="margin-top: 20px;">
+        <div class="label">🎯 La diferencia</div>
+        <p>ChatGPT te da una <strong>receta de cocina</strong>. Un agente te <strong>cocina el plato</strong>.</p>
+      </div>
+    </div>
   </div>
 
-  <hr>
+  <!-- SLIDE 2 — AGENTE = RECEPCIONISTA -->
+  <div class="slide" data-index="2">
+    <div class="slide-content">
+      <div class="badge">🏨 Analogía</div>
+      <h2>El agente es como un recepcionista de hotel</h2>
 
-  <h3>¿Qué es un MCP?</h3>
+      <blockquote>
+        <p><strong>Tú:</strong> "Necesito una habitación tranquila, que me despierten a las 7:00, un taxi a las 8:30, y flores en la 412."</p>
+      </blockquote>
 
-  <p><strong>MCP</strong> (Model Context Protocol) es como un <strong>enchufe universal</strong> para que el agente se conecte a herramientas externas.</p>
+      <p>El recepcionista <strong>no hace todo con su propio cuerpo</strong>:</p>
+      <ol>
+        <li><strong>Entiende</strong> lo que pides → <strong>LLM</strong></li>
+        <li><strong>Decide</strong> cómo organizarlo → <strong>Agente</strong></li>
+        <li><strong>Delega:</strong> botones, cocina, sistema de reservas → <strong>Skills + MCPs + Sub-agentes</strong></li>
+      </ol>
 
-  <p>Imagina que cada herramienta tiene su propio tipo de enchufe:</p>
-  <ul>
-    <li>Gmail usa un enchufe</li>
-    <li>Google Drive usa otro</li>
-    <li>La base de datos de clientes usa otro distinto</li>
-  </ul>
-
-  <p>El MCP es un <strong>estándar (como el USB-C)</strong> para que todas las herramientas hablen el mismo idioma. Así el agente se conecta a cualquiera sin tener que aprender un idioma diferente para cada una.</p>
-
-  <div class="highlight-box">
-    <div class="label">🔌 En la práctica</div>
-    <p>Un MCP le da al agente acceso a leer tu Gmail, buscar en Google Drive, consultar tu calendario o manejar tu base de datos de clientes. Todo con el mismo sistema de enchufe.</p>
+      <div class="highlight-box" style="margin-top: 20px;">
+        <div class="label">🔑 Clave</div>
+        <p>El recepcionista es el <strong>agente</strong>. Su cerebro es el <strong>LLM</strong>. Sus herramientas son <strong>skills/MCPs</strong>. Los empleados a los que da órdenes son los <strong>sub-agentes</strong>.</p>
+      </div>
+    </div>
   </div>
 
-  <hr>
+  <!-- SLIDE 3 — LLM vs AGENTE TABLA -->
+  <div class="slide" data-index="3">
+    <div class="slide-content">
+      <div class="badge">📊 Comparativa</div>
+      <h2>LLM vs Agente</h2>
+      <table>
+        <thead>
+          <tr><th></th><th>Solo LLM</th><th>Agente de IA</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>🧠</td><td>Cerebro sin manos</td><td><strong>Cerebro + manos + agenda</strong></td></tr>
+          <tr><td>🗣️</td><td>Le dices algo y responde</td><td><strong>Le dices algo y lo hace</strong></td></tr>
+          <tr><td>🔧</td><td>No puede tocar nada</td><td><strong>Se conecta a herramientas reales</strong></td></tr>
+          <tr><td>🧩</td><td>Una conversación y se acaba</td><td><strong>Decide por sí mismo los pasos</strong></td></tr>
+          <tr><td>💾</td><td>Se olvida al cerrar</td><td><strong>Memoria persistente</strong></td></tr>
+        </tbody>
+      </table>
 
-  <h3>Skills: las manos del agente</h3>
-
-  <p>Si el LLM es el cerebro, las <strong>skills</strong> son las manos. Una skill es un conjunto de instrucciones escritas que le enseñan al agente a hacer algo concreto:</p>
-
-  <ul>
-    <li><strong>Skill de email:</strong> le enseña a redactar, enviar y programar correos</li>
-    <li><strong>Skill de informes:</strong> le enseña a buscar noticias, generar HTML y subirlo a GitHub</li>
-    <li><strong>Skill de investigación:</strong> le enseña a buscar en internet, resumir artículos y guardarlos en Obsidian</li>
-  </ul>
-
-  <p>Cada skill es como un <strong>manual de procedimientos</strong> para una tarea específica. Sin skills, el agente tiene cerebro pero no sabe <em>cómo</em> hacer las cosas.</p>
-
-  <hr>
-
-  <h3>Sub-agentes: delegar como en una oficina</h3>
-
-  <p>El agente principal puede crear <strong>sub-agentes temporales</strong> para tareas específicas. Igual que un recepcionista no friega los platos él mismo, sino que se lo pide al camarero:</p>
-
-  <blockquote>
-    <p><strong>Tú:</strong> "Investiga las últimas 5 campañas de la competencia y haz un resumen"</p>
-    <p><strong>Agente:</strong> Crea un sub-agente que busca en Google, otro que lee los resultados y otro que escribe el resumen. Luego junta todo y te lo entrega.</p>
-  </blockquote>
-
-  <p>Cada sub-agente es como un <strong>becario con una tarea muy concreta</strong>. Trabaja en su propia burbuja, no se distrae, y al terminar desaparece. El agente principal coordina todo.</p>
-
-  <hr>
-
-  <h3>Ejemplo real de un agente trabajando</h3>
-
-  <blockquote>
-    <p><strong>Tú:</strong> "Hermes, redacta un email para todos los inscritos en La Salinera, diles que el sábado hay recogida de dorsales a las 8:00, mándalo en tandas de 25 con copia oculta, y programa un recordatorio para el viernes."</p>
-  </blockquote>
-
-  <p><strong>Lo que pasa por dentro:</strong></p>
-  <ol>
-    <li>🧠 <strong>LLM</strong> entiende la petición</li>
-    <li>📋 <strong>Agente</strong> decide: primero redactar, luego enviar, luego programar recordatorio</li>
-    <li>✍️ Usa su <strong>skill de email</strong> para redactar</li>
-    <li>👥 Crea un <strong>sub-agente</strong> para dividir la lista en tandas de 25</li>
-    <li>📤 Usa el <strong>MCP de Gmail</strong> para enviar los correos uno a uno</li>
-    <li>📅 Programa un <strong>cronjob</strong> (recordatorio automático) para el viernes</li>
-  </ol>
-
-  <div class="highlight-box">
-    <div class="label">🎯 Tú solo ves el resultado</div>
-    <p>Todo lo demás lo gestiona él.</p>
-  </div>
-</section>
-
-<hr>
-
-<!-- SECTION 2 -->
-<section class="section" id="sec-2">
-  <div class="section-number">Capítulo 2</div>
-  <h2>📝 Markdown — El idioma universal</h2>
-
-  <img class="section-img" src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=800&q=80" alt="Writing in markdown" loading="lazy">
-
-  <h3>¿Qué es?</h3>
-  <p>Markdown es una forma de escribir <strong>texto plano con símbolos</strong> que luego se convierte automáticamente en texto formateado. Como los SMS con emoticonos, pero para documentos.</p>
-
-  <h3>Lo básico (se aprende en 5 minutos)</h3>
-  <pre><code># Título grande
-## Título mediano
-### Título pequeño
-
-**Texto en negrita**
-*Texto en cursiva*
-
-- Elemento de lista
-- Otro elemento
-
-1. Primer paso
-2. Segundo paso
-
-[Texto del enlace](https://ejemplo.com)
-
-> Cita destacada</code></pre>
-
-  <h3>¿Por qué es importante?</h3>
-  <table>
-    <thead>
-      <tr><th>Documento Word</th><th>Markdown</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>500 KB</td><td><strong>1 KB</strong></td></tr>
-      <tr><td>Se necesita Word</td><td><strong>Cualquier editor de texto</strong></td></tr>
-      <tr><td>Formato propietario</td><td><strong>Texto plano universal</strong></td></tr>
-      <tr><td>Difícil de versionar</td><td><strong>Se compara con Git</strong></td></tr>
-      <tr><td>Lento de escribir</td><td><strong>Se escribe en segundos</strong></td></tr>
-    </tbody>
-  </table>
-
-  <div class="highlight-box">
-    <div class="label">📌 Regla para MB360</div>
-    <p>Todo briefing, guión, nota o documento interno se escribe primero en Markdown. Luego, si hace falta, se exporta a PDF, HTML o lo que sea.</p>
-  </div>
-</section>
-
-<hr>
-
-<!-- SECTION 3 -->
-<section class="section" id="sec-3">
-  <div class="section-number">Capítulo 3</div>
-  <h2>🌐 HTML — Powerpoints que se ven en todos sitios</h2>
-
-  <img class="section-img" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80" alt="Code on screen" loading="lazy">
-
-  <h3>El problema del PowerPoint</h3>
-  <ul>
-    <li>Ocupa megas</li>
-    <li>No se ve bien en móvil</li>
-    <li>Hay que tener PowerPoint instalado</li>
-    <li>Cada versión es un archivo diferente (<em>"presentacion_v3_definitiva_FINAL.pptx"</em>)</li>
-  </ul>
-
-  <h3>La alternativa: HTML</h3>
-  <p>Un archivo HTML es una página web que:</p>
-  <ul>
-    <li>✅ Se ve en <strong>cualquier dispositivo</strong> (móvil, tablet, PC)</li>
-    <li>✅ Se comparte con <strong>un enlace</strong></li>
-    <li>✅ Pesa <strong>kilobytes</strong>, no megas</li>
-    <li>✅ No necesita <strong>ningún programa</strong> para abrirse</li>
-  </ul>
-
-  <h3>Ejemplo visual</h3>
-  <pre><code>&lt;!DOCTYPE html&gt;
-&lt;html&gt;
-&lt;head&gt;
-  &lt;title&gt;Informe Cliente X&lt;/title&gt;
-  &lt;style&gt;
-    body { font-family: Arial; padding: 40px; }
-    h1 { color: #2c3e50; }
-    table { width: 100%; }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;h1&gt;📊 Informe Campaña Cliente X&lt;/h1&gt;
-  &lt;p&gt;&lt;strong&gt;Periodo:&lt;/strong&gt; Julio 2026&lt;/p&gt;
-  &lt;table&gt;
-    &lt;tr&gt;&lt;th&gt;Métrica&lt;/th&gt;&lt;th&gt;Valor&lt;/th&gt;&lt;/tr&gt;
-    &lt;tr&gt;&lt;td&gt;Alcance&lt;/td&gt;&lt;td&gt;45.230&lt;/td&gt;&lt;/tr&gt;
-    &lt;tr&gt;&lt;td&gt;Interacciones&lt;/td&gt;&lt;td&gt;3.412&lt;/td&gt;&lt;/tr&gt;
-  &lt;/table&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-
-  <p>Eso es <strong>una web</strong>. Y la puede escribir un agente de IA en <strong>5 segundos</strong>.</p>
-
-  <div class="highlight-box">
-    <div class="label">📌 Regla para MB360</div>
-    <p>Presentaciones a clientes = HTML. Se maqueta, se sube a GitHub Pages o cualquier hosting, y se comparte el enlace.</p>
-  </div>
-</section>
-
-<hr>
-
-<!-- SECTION 4 -->
-<section class="section" id="sec-4">
-  <div class="section-number">Capítulo 4</div>
-  <h2>🧠 Obsidian — La memoria de la agencia</h2>
-
-  <img class="section-img" src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80" alt="Digital brain / network" loading="lazy">
-
-  <h3>¿Qué es Obsidian?</h3>
-  <p>Es una aplicación de notas, pero <strong>potenciada</strong>:</p>
-  <ul>
-    <li>Cada nota es un archivo <strong>Markdown</strong></li>
-    <li>Las notas se <strong>enlazan entre sí</strong> como Wikipedia</li>
-    <li>Tiene un <strong>mapa visual</strong> de todas las conexiones</li>
-    <li>El agente de IA puede <strong>leer todo</strong> y responder con contexto</li>
-  </ul>
-
-  <h3>El concepto RAG</h3>
-  <p>RAG (Retrieval Augmented Generation) suena técnico pero es simple:</p>
-  <blockquote>
-    <p>El agente lee vuestra base de conocimientos <strong>antes</strong> de responder.</p>
-  </blockquote>
-
-  <p><strong>Sin RAG:</strong> "Hermes, redacta una propuesta para un cliente de turismo" → Escribe algo genérico, sin vuestro tono, sin vuestros casos de éxito.</p>
-  <p><strong>Con RAG (Obsidian):</strong> "Hermes, redacta una propuesta para un cliente de turismo" → Busca en Obsidian campañas anteriores, tono de voz, clientes similares → Escribe algo <strong>coherente con vuestra agencia</strong>.</p>
-
-  <h3>Estructura sugerida para MB360</h3>
-  <pre><code>📁 MB360/
-├── 📁 Clientes/
-│   ├── Cliente A.md
-│   ├── Cliente B.md
-│   └── ...
-├── 📁 Campañas/
-│   ├── Campaña X.md
-│   └── ...
-├── 📁 Briefings/
-├── 📁 Plantillas/
-│   ├── Plantilla propuesta.md
-│   ├── Plantilla informe.md
-│   └── ...
-├── 📁 Reuniones/
-│   └── 2026-07-15 - Reunión semanal.md
-└── 📁 Recursos/
-    ├── Tarifas.md
-    └── Proveedores.md</code></pre>
-
-  <div class="highlight-box">
-    <div class="label">📌 Regla para MB360</div>
-    <p>Todo lo que se genera (briefings, informes, guiones) acaba en Obsidian. El agente lo lee. La agencia acumula conocimiento que no se pierde cuando alguien se va.</p>
-  </div>
-</section>
-
-<hr>
-
-<!-- SECTION 5 -->
-<section class="section" id="sec-5">
-  <div class="section-number">Capítulo 5</div>
-  <h2>📱 Telegram — WhatsApp con superpoderes</h2>
-
-  <img class="section-img" src="https://images.unsplash.com/photo-1611605698335-8b1569810432?w=800&q=80" alt="Telegram messaging" loading="lazy">
-
-  <h3>Lo que WhatsApp NO puede hacer</h3>
-  <table>
-    <thead>
-      <tr><th>Característica</th><th>Telegram</th><th>WhatsApp</th></tr>
-    </thead>
-    <tbody>
-      <tr><td><strong>Bots como yo</strong></td><td>✅</td><td>❌</td></tr>
-      <tr><td>Tablas en chats</td><td>✅ nativo</td><td>❌</td></tr>
-      <tr><td>Mapas embebidos</td><td>✅</td><td>❌</td></tr>
-      <tr><td>Desplegables</td><td>✅</td><td>❌</td></tr>
-      <tr><td>Hasta 32.000 caracteres</td><td>✅</td><td>❌</td></tr>
-      <tr><td>Canales ilimitados</td><td>✅</td><td>❌</td></tr>
-      <tr><td>Nube gratis</td><td>✅</td><td>❌</td></tr>
-      <tr><td>Multi-dispositivo real</td><td>✅</td><td>❌</td></tr>
-    </tbody>
-  </table>
-
-  <h3>Para MB360, Telegram es:</h3>
-  <ul>
-    <li>🏢 <strong>Canal interno</strong> de comunicación con el agente</li>
-    <li>📊 <strong>Dashboard</strong> de campañas, clientes, tareas</li>
-    <li>📨 <strong>Emisora</strong> de contenido a clientes</li>
-    <li>🤖 <strong>Interfaz</strong> del agente de IA</li>
-  </ul>
-
-  <div class="highlight-box">
-    <div class="label">💡 Clave</div>
-    <p>No hace falta que vuestros clientes usen Telegram. El agente puede enviar emails, generar HTML y hacer informes. Telegram es <strong>vuestra herramienta interna</strong>.</p>
-  </div>
-</section>
-
-<hr>
-
-<!-- SECTION 6 -->
-<section class="section" id="sec-6">
-  <div class="section-number">Capítulo 6</div>
-  <h2>⚙️ Automatizaciones — Que el ordenador trabaje solo</h2>
-
-  <img class="section-img" src="https://images.unsplash.com/photo-1518432031352-d6fc5c10da5a?w=800&q=80" alt="Automation gears" loading="lazy">
-
-  <h3>¿Qué se puede automatizar en una agencia?</h3>
-  <table>
-    <thead>
-      <tr><th>Tarea</th><th>Manual</th><th>Automatizado</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>📧 Email de bienvenida a nuevo cliente</td><td>10 min</td><td><strong>0 min</strong></td></tr>
-      <tr><td>📅 Recordatorio de reunión semanal</td><td>5 min</td><td><strong>0 min</strong></td></tr>
-      <tr><td>📊 Informe de resultados semanal</td><td>30 min</td><td><strong>30 seg</strong></td></tr>
-      <tr><td>📋 Encuesta post-proyecto</td><td>10 min</td><td><strong>0 min</strong></td></tr>
-      <tr><td>🔍 Investigación de competencia</td><td>2 horas</td><td><strong>10 min</strong></td></tr>
-      <tr><td>✍️ Primer borrador de propuesta</td><td>1 hora</td><td><strong>5 min</strong></td></tr>
-    </tbody>
-  </table>
-
-  <h3>Cómo funciona</h3>
-  <p>Un agente puede tener <strong>tareas programadas</strong> (cronjobs):</p>
-  <ul>
-    <li>"Cada lunes a las 9:00, revisa si hay noticias de los clientes"</li>
-    <li>"Cada viernes a las 14:00, genera el informe semanal y envíalo por email"</li>
-    <li>"Cuando un cliente nuevo entre en Obsidian, envía email de bienvenida"</li>
-  </ul>
-
-  <div class="highlight-box">
-    <div class="label">📌 Regla para MB360</div>
-    <p>Si haces algo más de 2 veces igual, se puede automatizar. Si haces algo más de 5 veces igual, <strong>debería</strong> estar automatizado.</p>
-  </div>
-</section>
-
-<hr>
-
-<!-- SECTION 7 -->
-<section class="section" id="sec-7">
-  <div class="section-number">Capítulo 7</div>
-  <h2>🔄 Flujo de trabajo integrado</h2>
-
-  <img class="section-img" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80" alt="Workflow diagram" loading="lazy">
-
-  <h3>Cómo funciona todo junto</h3>
-
-  <div class="highlight-box" style="margin-bottom: 24px;">
-    <p style="font-size: 1.1rem;">
-      1. 📝 <strong>Cliente da un briefing</strong><br>
-      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↓<br>
-      2. 📁 <strong>Curro lo pasa a Markdown</strong> y lo guarda en Obsidian<br>
-      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↓<br>
-      3. 🤖 <strong>El agente lee el briefing</strong> de Obsidian<br>
-      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── 📧 Envía confirmación al cliente<br>
-      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── 📊 Genera escaleta / plan de trabajo<br>
-      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── 🔍 Investiga referencias del sector<br>
-      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── 📅 Programa recordatorios de entregas<br>
-      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↓<br>
-      4. 🎬 <strong>Curro edita el vídeo</strong> / hace la consultoría<br>
-      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↓<br>
-      5. 🤖 <strong>El agente:</strong><br>
-      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── 📧 Envía el entregable al cliente<br>
-      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── 📋 Genera encuesta de satisfacción (7 días)<br>
-      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── 📁 Guarda todo en Obsidian<br>
-      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── 📊 Actualiza el informe de resultados
-    </p>
+      <div class="two-col" style="margin-top: 16px;">
+        <div class="highlight-box" style="margin: 0;">
+          <div class="label">🧠 LLM = Cerebro</div>
+          <p>Solo piensa, solo genera texto.</p>
+        </div>
+        <div class="highlight-box" style="margin: 0;">
+          <div class="label">🤖 Agente = Persona completa</div>
+          <p>LLM + tools + memoria + autonomía.</p>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <blockquote>
-    <p>El agente no hace el trabajo creativo. Hace <strong>todo el trabajo administrativo</strong> que rodea al trabajo creativo.</p>
-  </blockquote>
-</section>
+  <!-- SLIDE 4 — MCP -->
+  <div class="slide" data-index="4">
+    <div class="slide-content">
+      <div class="badge">🔌 Estándar</div>
+      <h2>¿Qué es un MCP?</h2>
 
-<hr>
+      <p><strong>MCP</strong> (Model Context Protocol) es el <strong>USB-C de la IA</strong>.</p>
 
-<!-- SECTION 8 -->
-<section class="section" id="sec-8">
-  <div class="section-number">Capítulo 8</div>
-  <h2>🚀 Primeros pasos — Por dónde empezar</h2>
+      <div class="two-col">
+        <div class="card">
+          <h4>❌ Sin MCP</h4>
+          <p>Cada herramienta tiene su enchufe diferente. Gmail habla un idioma, Drive otro, tu base de datos otro más. El agente tiene que aprenderlos todos.</p>
+        </div>
+        <div class="card">
+          <h4>✅ Con MCP</h4>
+          <p>Un solo estándar. El agente se enchufa a Gmail, Drive, calendario, Slack, base de datos... todo con el mismo conector.</p>
+        </div>
+      </div>
 
-  <img class="section-img" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&q=80" alt="Getting started" loading="lazy">
+      <div class="highlight-box">
+        <div class="label">🔌 En la práctica</div>
+        <p>Un MCP le da al agente acceso a leer tu correo, buscar en Drive, consultar el calendario o manejar la base de datos de clientes. Todo con un enchufe universal.</p>
+      </div>
+    </div>
+  </div>
 
-  <h3>📅 Semana 1 — Toma de contacto</h3>
-  <ul class="checklist">
-    <li>Leer esta guía (ya estáis 😄)</li>
-    <li>Instalar <strong>Telegram</strong> (si no lo tenéis)</li>
-    <li>Probar <strong>Markdown</strong> — escribir un briefing en 5 min</li>
-    <li>Ver a Curro hacer una demo con el agente</li>
-  </ul>
+  <!-- SLIDE 5 — SKILLS -->
+  <div class="slide" data-index="5">
+    <div class="slide-content">
+      <div class="badge">🛠️ Herramientas</div>
+      <h2>Skills: las manos del agente</h2>
 
-  <h3>📅 Semana 2 — Herramientas básicas</h3>
-  <ul class="checklist">
-    <li>Instalar <strong>Obsidian</strong></li>
-    <li>Crear la estructura de carpetas de la agencia</li>
-    <li>Escribir 3 notas en Markdown y enlazarlas</li>
-    <li>Pedir al agente que genere un HTML sencillo</li>
-  </ul>
+      <p>Si el LLM es el cerebro, las <strong>skills</strong> son las manos. Instrucciones escritas que le enseñan al agente a hacer tareas concretas:</p>
 
-  <h3>📅 Semana 3 — Primeras automatizaciones</h3>
-  <ul class="checklist">
-    <li>Automatizar un email de bienvenida</li>
-    <li>Crear un recordatorio semanal</li>
-    <li>Generar un informe básico automático</li>
-  </ul>
+      <div class="two-col" style="margin-top: 20px;">
+        <div class="card">
+          <h4>📧 Skill de email</h4>
+          <p>Redactar, enviar en tandas, programar recordatorios.</p>
+        </div>
+        <div class="card">
+          <h4>📊 Skill de informes</h4>
+          <p>Buscar noticias, generar HTML, subir a GitHub.</p>
+        </div>
+        <div class="card">
+          <h4>🔍 Skill de investigación</h4>
+          <p>Buscar en web, resumir artículos, guardar en Obsidian.</p>
+        </div>
+        <div class="card">
+          <h4>📅 Skill de agenda</h4>
+          <p>Programar reuniones, recordatorios, eventos.</p>
+        </div>
+      </div>
 
-  <h3>📅 Semana 4 — Integración real</h3>
-  <ul class="checklist">
-    <li>Todo briefing nuevo → Obsidian</li>
-    <li>Todo informe a cliente → HTML</li>
-    <li>Tareas repetitivas → agente</li>
-    <li>Revisar y ajustar</li>
-  </ul>
-</section>
+      <div class="highlight-box">
+        <div class="label">📖 Manual de procedimientos</div>
+        <p>Cada skill es como un manual: sin él, el agente tiene cerebro pero no sabe <em>cómo</em> hacer las cosas.</p>
+      </div>
+    </div>
+  </div>
 
-<hr>
+  <!-- SLIDE 6 — SUB-AGENTES -->
+  <div class="slide" data-index="6">
+    <div class="slide-content">
+      <div class="badge">👥 Delegación</div>
+      <h2>Sub-agentes: delegar como en una oficina</h2>
 
-<!-- SUMMARY -->
-<section class="section" style="margin-bottom: 40px;">
-  <h2>🎯 Resumen para MB360</h2>
+      <p>El agente principal puede crear <strong>sub-agentes temporales</strong>. Como un recepcionista que pide al camarero que sirva la comida:</p>
 
-  <table>
-    <thead>
-      <tr><th>Herramienta</th><th>Para qué sirve</th><th>Tiempo de aprender</th></tr>
-    </thead>
-    <tbody>
-      <tr><td><strong>🤖 Agente de IA</strong></td><td>Hacer tareas por ti</td><td>1 día</td></tr>
-      <tr><td><strong>📝 Markdown</strong></td><td>Escribir documentos universales</td><td>5 minutos</td></tr>
-      <tr><td><strong>🌐 HTML</strong></td><td>Presentaciones que se ven en todo</td><td>1 hora</td></tr>
-      <tr><td><strong>🧠 Obsidian</strong></td><td>Base de conocimiento de la agencia</td><td>2 horas</td></tr>
-      <tr><td><strong>📱 Telegram</strong></td><td>Interfaz con el agente</td><td>10 minutos</td></tr>
-      <tr><td><strong>⚙️ Automatización</strong></td><td>Que pase solo</td><td>Configurar una vez</td></tr>
-    </tbody>
-  </table>
+      <blockquote>
+        <p><strong>Tú:</strong> "Investiga las últimas 5 campañas de la competencia y haz un resumen."</p>
+      </blockquote>
 
-  <blockquote style="font-size: 1.15rem; border-left-color: #00d4ff;">
-    <p><strong>La tecnología no reemplaza a los creativos. Los creativos que usan tecnología reemplazan a los que no.</strong></p>
-    <p>Hemos pasado de la era de "saber hacer" a la era de "saber pedir". El que mejor le explica a la máquina lo que necesita, gana.</p>
-  </blockquote>
-</section>
+      <div class="two-col" style="margin-top: 16px;">
+        <div class="card">
+          <h4>🔍 Sub-agente 1</h4>
+          <p>Busca en Google las campañas relevantes</p>
+        </div>
+        <div class="card">
+          <h4>📖 Sub-agente 2</h4>
+          <p>Lee los resultados y extrae lo clave</p>
+        </div>
+        <div class="card">
+          <h4>✍️ Sub-agente 3</h4>
+          <p>Redacta el resumen final</p>
+        </div>
+        <div class="card">
+          <h4>🎯 Agente principal</h4>
+          <p>Coordina, junta y te lo entrega</p>
+        </div>
+      </div>
 
-<!-- FOOTER -->
-<div class="footer">
-  <p>Guía generada el <strong>18 de julio de 2026</strong> por <strong>Hermes Agent</strong> para <strong>MB360</strong></p>
-  <p>Cualquier duda, preguntad a <strong>Curro</strong> que os pone en contacto conmigo.</p>
-  <p style="margin-top: 20px; font-size: 0.8rem;">Esta página está hecha con HTML plano — sin frameworks, sin WordPress, sin nada más que texto y CSS.</p>
+      <p style="margin-top: 12px;">Cada sub-agente es un <strong>becario con una tarea concreta</strong>. Trabaja en su burbuja y al terminar desaparece.</p>
+    </div>
+  </div>
+
+  <!-- SLIDE 7 — EJEMPLO REAL -->
+  <div class="slide" data-index="7">
+    <div class="slide-content">
+      <div class="badge">🎬 En acción</div>
+      <h2>Ejemplo real</h2>
+
+      <blockquote>
+        <p><strong>Tú:</strong> "Hermes, redacta un email para todos los inscritos en La Salinera, diles que el sábado hay recogida de dorsales a las 8:00, mándalo en tandas de 25 y programa un recordatorio."</p>
+      </blockquote>
+
+      <p><strong>Lo que pasa por dentro:</strong></p>
+      <ol>
+        <li>🧠 <strong>LLM</strong> entiende la petición</li>
+        <li>📋 <strong>Agente</strong> decide el orden: redactar → enviar → recordatorio</li>
+        <li>✍️ Usa su <strong>skill de email</strong> para redactar</li>
+        <li>👥 Crea un <strong>sub-agente</strong> para dividir la lista en tandas</li>
+        <li>📤 Usa el <strong>MCP de Gmail</strong> para enviar</li>
+        <li>📅 Programa un <strong>cronjob</strong> para el viernes</li>
+      </ol>
+
+      <div class="highlight-box">
+        <div class="label">🎯 Tú solo ves el resultado</div>
+        <p>Todo lo demás lo gestiona él. Eso es un agente.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8 — MARKDOWN -->
+  <div class="slide" data-index="8">
+    <div class="slide-content">
+      <div class="badge">📝 Herramienta #1</div>
+      <h2>Markdown: el idioma universal</h2>
+      <div class="two-col">
+        <div>
+          <p>Escribes con símbolos, se convierte automáticamente en formato. Como los SMS con emoticonos, pero para documentos.</p>
+          <pre><code># Título
+## Subtítulo
+**Negrita** *Cursiva*
+- Lista
+1. Numerada
+[enlace](url)</code></pre>
+        </div>
+        <div>
+          <table>
+            <tr><th>Word</th><th>Markdown</th></tr>
+            <tr><td>500 KB</td><td><strong>1 KB</strong></td></tr>
+            <tr><td>Necesitas Word</td><td><strong>Cualquier editor</strong></td></tr>
+            <tr><td>Propietario</td><td><strong>Universal</strong></td></tr>
+            <tr><td>Lento</td><td><strong>Segundos</strong></td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="highlight-box">
+        <div class="label">📌 Regla MB360</div>
+        <p>Todo documento interno se escribe primero en Markdown. Luego se exporta si hace falta.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 9 — HTML -->
+  <div class="slide" data-index="9">
+    <div class="slide-content">
+      <div class="badge">🌐 Herramienta #2</div>
+      <h2>HTML: presentaciones que se ven en todos sitios</h2>
+      <div class="two-col">
+        <div>
+          <h3 style="margin-bottom: 8px;">❌ PowerPoint</h3>
+          <ul>
+            <li>Ocupa megas</li>
+            <li>No se ve bien en móvil</li>
+            <li>Requiere PowerPoint</li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="margin-bottom: 8px;">✅ HTML</h3>
+          <ul>
+            <li>Kilobytes</li>
+            <li>Se ve en <strong>cualquier</strong> dispositivo</li>
+            <li>Se comparte con <strong>un enlace</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="highlight-box">
+        <div class="label">📌 Regla MB360</div>
+        <p>Presentaciones a clientes = HTML. Se maqueta, se sube a GitHub Pages y se comparte el enlace.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 10 — OBSIDIAN / RAG -->
+  <div class="slide" data-index="10">
+    <div class="slide-content">
+      <div class="badge">🧠 Herramienta #3</div>
+      <h2>Obsidian: la memoria de la agencia</h2>
+      <p>Notas potenciadas. Cada nota es Markdown, se enlazan como Wikipedia, y el agente las lee para responder con <strong>contexto real de la agencia</strong>.</p>
+      <div class="two-col">
+        <div>
+          <h4>🧠 RAG explicado</h4>
+          <p>El agente busca en tu base de conocimientos antes de responder. No improvisa, usa lo que sabéis.</p>
+        </div>
+        <div>
+          <h4>📁 Estructura MB360</h4>
+          <pre><code>📁 Clientes/
+📁 Campañas/
+📁 Briefings/
+📁 Plantillas/
+📁 Reuniones/
+📁 Recursos/</code></pre>
+        </div>
+      </div>
+      <div class="highlight-box">
+        <div class="label">📌 Regla MB360</div>
+        <p>Todo lo que se genera acaba en Obsidian. El agente lo lee. El conocimiento no se pierde cuando alguien se va.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 11 — AUTOMATIZACIONES -->
+  <div class="slide" data-index="11">
+    <div class="slide-content">
+      <div class="badge">⚡ Herramienta #4</div>
+      <h2>Automatizaciones</h2>
+      <table>
+        <tr><th>Tarea</th><th>Manual</th><th>Automático</th></tr>
+        <tr><td>📧 Email bienvenida cliente</td><td>10 min</td><td><strong style="color:#00d4ff;">0 min</strong></td></tr>
+        <tr><td>📅 Recordatorio semanal</td><td>5 min</td><td><strong style="color:#00d4ff;">0 min</strong></td></tr>
+        <tr><td>📊 Informe semanal</td><td>30 min</td><td><strong style="color:#00d4ff;">30 seg</strong></td></tr>
+        <tr><td>🔍 Investigación competencia</td><td>2 h</td><td><strong style="color:#00d4ff;">10 min</strong></td></tr>
+        <tr><td>✍️ Borrador de propuesta</td><td>1 h</td><td><strong style="color:#00d4ff;">5 min</strong></td></tr>
+      </table>
+      <div class="highlight-box">
+        <div class="label">📌 Regla MB360</div>
+        <p>Si haces algo más de 2 veces igual, se puede automatizar. Si lo haces más de 5, <strong>debería</strong> estar automatizado.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 12 — FLUJO INTEGRADO -->
+  <div class="slide" data-index="12">
+    <div class="slide-content">
+      <div class="badge">🔄 Visión global</div>
+      <h2>Flujo de trabajo integrado</h2>
+      <ol>
+        <li><strong>📝 Cliente da un briefing</strong></li>
+        <li><strong>📁 Lo pasas a Markdown → Obsidian</strong></li>
+        <li><strong>🤖 El agente lo lee y actúa:</strong>
+          <ul>
+            <li>📧 Envía confirmación al cliente</li>
+            <li>📊 Genera escaleta / plan de trabajo</li>
+            <li>🔍 Investiga referencias del sector</li>
+            <li>📅 Programa recordatorios</li>
+          </ul>
+        </li>
+        <li><strong>🎬 Tú haces el trabajo creativo</strong></li>
+        <li><strong>🤖 El agente cierra el círculo:</strong>
+          <ul>
+            <li>📤 Envía el entregable</li>
+            <li>📋 Encuesta de satisfacción (7 días)</li>
+            <li>📁 Guarda todo en Obsidian</li>
+            <li>📊 Actualiza informe de resultados</li>
+          </ul>
+        </li>
+      </ol>
+      <div class="highlight-box">
+        <div class="label">🎯 El agente no hace el trabajo creativo</div>
+        <p>Hace <strong>todo el trabajo administrativo</strong> que rodea al trabajo creativo.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 13 — PRÓXIMOS PASOS -->
+  <div class="slide" data-index="13">
+    <div class="slide-content">
+      <div class="badge">🏁 Final</div>
+      <h2>Primeros pasos</h2>
+      <div class="two-col">
+        <div>
+          <h4>📅 Semana 1</h4>
+          <ul class="checklist">
+            <li>Instalar Telegram</li>
+            <li>Escribir un briefing en Markdown</li>
+            <li>Ver demo del agente</li>
+          </ul>
+        </div>
+        <div>
+          <h4>📅 Semana 2</h4>
+          <ul class="checklist">
+            <li>Instalar Obsidian</li>
+            <li>Estructura de carpetas</li>
+            <li>Enlazar 3 notas</li>
+          </ul>
+        </div>
+        <div>
+          <h4>📅 Semana 3</h4>
+          <ul class="checklist">
+            <li>Automatizar email de bienvenida</li>
+            <li>Recordatorio semanal</li>
+            <li>Informe automático</li>
+          </ul>
+        </div>
+        <div>
+          <h4>📅 Semana 4</h4>
+          <ul class="checklist">
+            <li>Briefing → Obsidian</li>
+            <li>Informes → HTML</li>
+            <li>Tareas repetitivas → agente</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 14 — CIERRE -->
+  <div class="slide hero-slide" data-index="14">
+    <div class="slide-content centered">
+      <div class="badge" style="border-color: #00d4ff44; color: #00d4ff;">🚀 Nivel Superior</div>
+      <h1 style="font-size: clamp(2rem, 4vw, 3.5rem);">Hemos pasado de la era de<br><span class="gradient">"saber hacer"</span></h1>
+      <h1 style="font-size: clamp(2rem, 4vw, 3.5rem); margin-top: -8px;">a la era de <span class="gradient">"saber pedir"</span></h1>
+      <p class="tagline" style="margin-top: 24px; max-width: 600px;">El que mejor le explica a la máquina lo que necesita, gana.</p>
+      <div class="meta" style="margin-top: 40px;">
+        <strong>Curso presencial — Septiembre 2026 · Madrid</strong><br>
+        ¿Dudas? Preguntad a Curro.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="slide-number" id="slide-number">1 / 15</div>
+
+<div class="nav-hint">
+  <span><span class="key">←</span> <span class="key">→</span> Navegar</span>
+  <span>·</span>
+  <span><span class="key">Esc</span> Pantalla completa</span>
 </div>
 
 <script>
-  // Intersection Observer for fade-in animations
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
+  (function() {
+    const slides = document.querySelectorAll('.slide');
+    const total = slides.length;
+    let current = 0;
+
+    const progressBar = document.getElementById('progress-bar');
+    const slideNumber = document.getElementById('slide-number');
+
+    function showSlide(index) {
+      slides.forEach((s, i) => {
+        s.classList.remove('active', 'prev');
+        if (i === index) s.classList.add('active');
+        else if (i < index) s.classList.add('prev');
+      });
+      progressBar.style.width = ((index + 1) / total * 100) + '%';
+      slideNumber.textContent = (index + 1) + ' / ' + total;
+      current = index;
+    }
+
+    function next() {
+      if (current < total - 1) showSlide(current + 1);
+    }
+    function prev() {
+      if (current > 0) showSlide(current - 1);
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+        e.preventDefault();
+        next();
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        prev();
+      } else if (e.key === 'Escape') {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen();
+        }
       }
     });
-  }, { threshold: 0.1 });
 
-  document.querySelectorAll('.section').forEach(s => observer.observe(s));
+    // Touch support for mobile
+    let touchStartX = 0;
+    document.addEventListener('touchstart', function(e) {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+    document.addEventListener('touchend', function(e) {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 50) {
+        if (diff > 0) next();
+        else prev();
+      }
+    });
 
-  // Smooth scroll for TOC links
-  document.querySelectorAll('.toc a').forEach(a => {
-    a.addEventListener('click', (e) => {
+    // Scroll-wheel navigation
+    let wheelTimeout;
+    document.addEventListener('wheel', function(e) {
       e.preventDefault();
-      const target = document.querySelector(a.getAttribute('href'));
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
-  });
+      if (wheelTimeout) return;
+      wheelTimeout = setTimeout(() => { wheelTimeout = null; }, 600);
+      if (e.deltaY > 0 || e.deltaX > 0) next();
+      else prev();
+    }, { passive: false });
+
+    showSlide(0);
+  })();
 </script>
+
 </body>
 </html>
