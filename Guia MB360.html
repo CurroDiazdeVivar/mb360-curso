@@ -287,11 +287,17 @@
       left: 50%;
       transform: translateX(-50%);
       font-size: 0.75rem;
-      color: #808090;
+      color: #b0b0c0;
       z-index: 10;
       display: flex;
       gap: 20px;
       align-items: center;
+      background: rgba(10,10,15,0.75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 8px 18px;
+      border-radius: 12px;
+      border: 1px solid #2a2a4a;
     }
     .nav-hint span {
       display: flex;
@@ -1052,7 +1058,7 @@
     }
 
     if (screen.orientation) {
-      screen.orientation.addEventListener('change', checkAuto);
+      try { screen.orientation.addEventListener('change', checkAuto); } catch (_) {}
     }
     window.addEventListener('resize', checkAuto);
 
