@@ -325,6 +325,56 @@
       transition: width 0.4s ease;
     }
 
+    /* Navigation arrows */
+    .nav-arrow {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 15;
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      border: 1px solid #2a2a4a;
+      background: rgba(10,10,15,0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #606070;
+      font-size: 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.3s, background 0.3s, border-color 0.3s;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    .nav-arrow:hover {
+      color: #00d4ff;
+      background: rgba(10,10,15,0.85);
+      border-color: #00d4ff44;
+    }
+    .nav-arrow:active {
+      transform: translateY(-50%) scale(0.92);
+    }
+    .nav-arrow-left {
+      left: 16px;
+    }
+    .nav-arrow-right {
+      right: 16px;
+    }
+    @media (max-width: 768px) {
+      .nav-arrow {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+        border-radius: 12px;
+        background: rgba(10,10,15,0.35);
+        opacity: 0.6;
+      }
+      .nav-arrow-left { left: 8px; }
+      .nav-arrow-right { right: 8px; }
+    }
+
     /* Fullscreen toggle button */
     .fs-toggle {
       position: fixed;
@@ -984,6 +1034,9 @@
     </div>
   </div>
 
+  <button class="nav-arrow nav-arrow-left" id="navPrev" aria-label="Anterior">‹</button>
+  <button class="nav-arrow nav-arrow-right" id="navNext" aria-label="Siguiente">›</button>
+
 </div>
 
 <div class="slide-number" id="slide-number">1 / 17</div>
@@ -1109,6 +1162,10 @@
       wt = setTimeout(() => { wt = null; }, 600);
       if (e.deltaY > 0 || e.deltaX > 0) next(); else prev();
     }, { passive: false });
+
+    // ── Navigation arrow buttons ──
+    document.getElementById('navPrev').addEventListener('click', prev);
+    document.getElementById('navNext').addEventListener('click', next);
 
     showSlide(0);
   })();
