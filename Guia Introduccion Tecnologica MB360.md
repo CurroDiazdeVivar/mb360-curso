@@ -23,28 +23,87 @@
 
 ### Definición sencilla
 
-Un agente de IA es como un **becario digital** que:
-- No necesita dormir
-- Trabaja 24/7
-- Lee, escribe, busca información, envía emails
-- Se le puede enseñar a hacer tareas repetitivas
-- Y lo más importante: **entiende el contexto de vuestra agencia**
+Un agente de IA es como un **recepcionista de hotel** (o *recepcionista*, que es como se dice en castellano). Tú llegas y le pides algo:
 
-### No es "otro ChatGPT"
+> **Tú:** "Necesito una habitación tranquila, que me despierten a las 7:00, un taxi a las 8:30, y que manden flores a la habitación 412."
 
-| ChatGPT / Copilot | Agente de IA (Hermes) |
-|---|---|
-| Respondes tú, escribe él | **Él solo** ejecuta tareas |
-| Conversación suelta | Sigue **órdenes complejas** |
-| Se olvida de todo al cerrar | Tiene **memoria persistente** |
-| No usa tus herramientas | Se conecta a **tus emails, archivos, web** |
-| No automatiza | Programa **tareas recurrentes** |
+El recepcionista **no hace todo eso con su propio cuerpo**. Lo que hace es:
+1. **Entiende** lo que pides (usa su cerebro)
+2. **Decide** cómo organizarlo
+3. **Delega** al botones (sub-agente), llama a cocina (herramienta), usa el sistema de reservas (MCP)
 
-### Ejemplo real
+El recepcionista es el **agente**. Su cerebro es el **LLM**. Sus herramientas (teléfono, ordenador, sistema de reservas) son las **skills** o **MCPs**. Los empleados a los que da órdenes son los **sub-agentes**.
+
+---
+
+### Desglosemos: LLM vs Agente
+
+| | Solo un LLM (ChatGPT) | Agente de IA (con LLM dentro) |
+|---|---|---|
+| 🧠 | Tiene **cerebro** pero no tiene manos | Tiene **cerebro + manos + agenda** |
+| 🗣️ | Le dices algo y **responde** | Le dices algo y **lo hace** |
+| 🔧 | No puede tocar nada | Se conecta a **tus herramientas reales** |
+| 🧩 | Una conversación y se acaba | Puede **decidir por sí mismo** qué pasos seguir |
+| 💾 | Se olvida al cerrar la pestaña | Tiene **memoria** (sabe quién eres, qué hicisteis ayer) |
+
+**El LLM es el cerebro.** Solo piensa, solo genera texto.
+
+**El agente es la persona completa:** tiene un cerebro (LLM), tiene manos (skills/tools), tiene ojos (puede leer archivos, navegar por web), tiene agenda (cronjobs), y puede coordinar a otros (sub-agentes).
+
+---
+
+### ¿Qué es un MCP?
+
+**MCP** (Model Context Protocol) es como un **enchufe universal** para que el agente se conecte a herramientas externas.
+
+Imagina que cada herramienta tiene su propio tipo de enchufe:
+- Gmail usa un enchufe
+- Google Drive usa otro
+- La base de datos de clientes usa otro distinto
+
+El MCP es un **estándar** (como el USB-C) para que todas las herramientas hablen el mismo idioma. Así el agente se conecta a cualquiera sin tener que aprender un idioma diferente para cada una.
+
+> **En la práctica:** Un MCP le da al agente acceso a leer tu Gmail, buscar en Google Drive, consultar tu calendario o manejar tu base de datos de clientes. Todo con el mismo sistema de enchufe.
+
+---
+
+### Skills: las manos del agente
+
+Si el LLM es el cerebro, las **skills** son las manos. Una skill es un conjunto de instrucciones escritas que le enseñan al agente a hacer algo concreto:
+
+- **Skill de email:** le enseña a redactar, enviar y programar correos
+- **Skill de informes:** le enseña a buscar noticias, generar HTML y subirlo a GitHub
+- **Skill de investigación:** le enseña a buscar en internet, resumir artículos y guardarlos en Obsidian
+
+Cada skill es como un **manual de procedimientos** para una tarea específica. Sin skills, el agente tiene cerebro pero no sabe *cómo* hacer las cosas.
+
+---
+
+### Sub-agentes: delegar como en una oficina
+
+El agente principal puede crear **sub-agentes temporales** para tareas específicas. Igual que un recepcionista no friega los platos él mismo, sino que se lo pide al camarero:
+
+> **Tú:** "Investiga las últimas 5 campañas de la competencia y haz un resumen"
+>
+> **Agente:** Crea un sub-agente que busca en Google, otro que lee los resultados y otro que escribe el resumen. Luego junta todo y te lo entrega.
+
+Cada sub-agente es como un **becario con una tarea muy concreta**. Trabaja en su propia burbuja, no se distrae, y al terminar desaparece. El agente principal coordina todo.
+
+---
+
+### Ejemplo real de un agente trabajando
 
 > **Tú:** "Hermes, redacta un email para todos los inscritos en La Salinera, diles que el sábado hay recogida de dorsales a las 8:00, mándalo en tandas de 25 con copia oculta, y programa un recordatorio para el viernes."
 >
-> **Yo:** Lo hago. Sin más instrucciones.
+> **Lo que pasa por dentro:**
+> 1. 🧠 **LLM** entiende la petición
+> 2. 📋 **Agente** decide: primero redactar, luego enviar, luego programar recordatorio
+> 3. ✍️ Usa su **skill de email** para redactar
+> 4. 👥 Crea un **sub-agente** para dividir la lista en tandas de 25
+> 5. 📤 Usa el **MCP de Gmail** para enviar los correos uno a uno
+> 6. 📅 Programa un **cronjob** (recordatorio automático) para el viernes
+>
+> **Tú solo ves el resultado.** Todo lo demás lo gestiona él.
 
 ---
 
