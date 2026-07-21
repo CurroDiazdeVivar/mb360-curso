@@ -795,8 +795,79 @@
     </div>
   </div>
 
-  <!-- SLIDE 12 — FLUJO INTEGRADO -->
+  <!-- SLIDE 12 — ARQUITECTURA RASPBERRY PI -->
   <div class="slide" data-index="12">
+    <div class="slide-content">
+      <div class="badge">🥧 El servidor</div>
+      <h2>Raspberry Pi + Hermes</h2>
+      <p>Una Raspberry Pi de 80€ hace de servidor 24/7. Nadie instala nada en su portátil.</p>
+      <div class="two-col" style="margin-top: 12px;">
+        <div class="card">
+          <h4>🥧 Raspberry Pi</h4>
+          <p>Pi 4 (4GB) · Ethernet · 32GB SD<br>
+          <strong>Siempre encendida</strong> en la agencia</p>
+        </div>
+        <div class="card">
+          <h4>📦 Lleva dentro</h4>
+          <p>Hermes Agent · Bot Telegram<br>
+          Obsidian compartido · Skills · Cronjobs</p>
+        </div>
+        <div class="card">
+          <h4>💻 Portátil de cada uno</h4>
+          <p>Navegador → Telegram Web<br>
+          Navegador → Hermes Web UI<br>
+          Obsidian (opcional)</p>
+        </div>
+        <div class="card">
+          <h4>🌐 Sin instalar nada</h4>
+          <p>Todo va por el navegador.<br>
+          Windows, Mac o Linux da igual.</p>
+        </div>
+      </div>
+      <div class="highlight-box">
+        <div class="label">🔌 Enchufar y funciona</div>
+        <p>Configurado una vez por Curro. Conectas la Pi a la red y el bot responde al instante.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 13 — TERMINAL -->
+  <div class="slide" data-index="13">
+    <div class="slide-content">
+      <div class="badge">🖥️ Aunque sea engorrosa</div>
+      <h2>La terminal es la verdad</h2>
+      <p>Por debajo de Telegram y la web UI, todo es texto y comandos. La terminal te muestra lo que realmente pasa:</p>
+      <div class="two-col" style="margin-top: 16px;">
+        <div class="card">
+          <h4>📄 Skills = archivos</h4>
+          <pre><code>cat ~/.hermes/skills/email.md</code></pre>
+          <p style="font-size:0.8rem; margin-top:4px;">Las instrucciones del agente son archivos de texto que puedes leer y editar.</p>
+        </div>
+        <div class="card">
+          <h4>📋 Logs = diario</h4>
+          <pre><code>journalctl -u hermes -n 20</code></pre>
+          <p style="font-size:0.8rem; margin-top:4px;">Todo lo que el agente ha hecho hoy, paso a paso.</p>
+        </div>
+        <div class="card">
+          <h4>🔍 Diagnóstico</h4>
+          <pre><code>curl http://localhost:9119/health</code></pre>
+          <p style="font-size:0.8rem; margin-top:4px;">¿El agente responde? ¿qué modelo usa? ¿cuánto ha gastado?</p>
+        </div>
+        <div class="card">
+          <h4>✍️ Editar skills</h4>
+          <pre><code>nano ~/.hermes/skills/email.md</code></pre>
+          <p style="font-size:0.8rem; margin-top:4px;">Cambias el comportamiento del agente editando un archivo.</p>
+        </div>
+      </div>
+      <div class="highlight-box">
+        <div class="label">🎯 No es magia, es código</div>
+        <p>Saber abrir una terminal y leer logs te da control total sobre el sistema. Los 4 comandos que necesitas: <code>ls</code> <code>cd</code> <code>cat</code> <code>nano</code></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 14 — FLUJO INTEGRADO -->
+  <div class="slide" data-index="14">
     <div class="slide-content">
       <div class="badge">🔄 Visión global</div>
       <h2>Flujo de trabajo integrado</h2>
@@ -828,8 +899,8 @@
     </div>
   </div>
 
-  <!-- SLIDE 13 — PRÓXIMOS PASOS -->
-  <div class="slide" data-index="13">
+  <!-- SLIDE 15 — PRÓXIMOS PASOS -->
+  <div class="slide" data-index="15">
     <div class="slide-content">
       <div class="badge">🏁 Final</div>
       <h2>Primeros pasos</h2>
@@ -870,8 +941,8 @@
     </div>
   </div>
 
-  <!-- SLIDE 14 — CIERRE -->
-  <div class="slide hero-slide" data-index="14">
+  <!-- SLIDE 16 — CIERRE -->
+  <div class="slide hero-slide" data-index="16">
     <div class="slide-content centered">
       <div class="badge" style="border-color: #00d4ff44; color: #00d4ff;">🚀 Nivel Superior</div>
       <h1 style="font-size: clamp(2rem, 4vw, 3.5rem);">Hemos pasado de la era de<br><span class="gradient">"saber hacer"</span></h1>
@@ -886,7 +957,7 @@
 
 </div>
 
-<div class="slide-number" id="slide-number">1 / 15</div>
+<div class="slide-number" id="slide-number">1 / 17</div>
 
 <div class="nav-hint">
   <span><span class="key">←</span> <span class="key">→</span> Navegar</span>
