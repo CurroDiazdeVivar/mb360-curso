@@ -15,7 +15,7 @@
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: #0a0a0f;
+      background: linear-gradient(135deg, #0a0a0f, #12122a);
       color: #fff;
       justify-content: center;
       align-items: center;
@@ -25,7 +25,7 @@
     }
     .rotate-prompt .icon {
       font-size: 4rem;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
       animation: rotate-phone 2s ease-in-out infinite;
     }
     .rotate-prompt h2 {
@@ -38,7 +38,29 @@
     .rotate-prompt p {
       font-size: 0.85rem;
       color: #606070;
-      margin-top: 12px;
+      margin-top: 8px;
+      max-width: 300px;
+    }
+    .rotate-prompt .fullscreen-btn {
+      margin-top: 24px;
+      padding: 14px 32px;
+      background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(123, 47, 247, 0.3);
+    }
+    .rotate-prompt .fullscreen-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 30px rgba(123, 47, 247, 0.5);
+    }
+    .rotate-prompt .fullscreen-btn:active {
+      transform: scale(0.97);
     }
     @keyframes rotate-phone {
       0%, 100% { transform: rotate(0deg); }
@@ -388,7 +410,8 @@
 <div class="rotate-prompt">
   <div class="icon">📱</div>
   <h2>Gira el móvil en horizontal</h2>
-  <p>Esta presentación está diseñada en formato 16:9<br>para una experiencia óptima en apaisado.</p>
+  <p>Esta presentación está diseñada en formato 16:9 para una experiencia óptima en apaisado.</p>
+  <button class="fullscreen-btn" onclick="enterFullscreen()">⛶ Ver en pantalla completa</button>
 </div>
 
 <div class="progress-bar" id="progress-bar"></div>
@@ -823,9 +846,48 @@
     const slides = document.querySelectorAll('.slide');
     const total = slides.length;
     let current = 0;
+    let fullscreenTriggered = false;
 
     const progressBar = document.getElementById('progress-bar');
     const slideNumber = document.getElementById('slide-number');
+
+    function enterFullscreen() {
+      const el = document.documentElement;
+      if (el.requestFullscreen) {
+        el.requestFullscreen().catch(() => {});
+      } else if (el.webkitRequestFullscreen) {
+        el.webkitRequestFullscreen();
+      } else if (el.msRequestFullscreen) {
+        el.msRequestFullscreen();
+      }
+    }
+
+    // Expose for inline onclick
+    window.enterFullscreen = enterFullscreen;
+
+    // Auto-fullscreen on landscape orientation (once)
+    function checkOrientation() {
+      if (fullscreenTriggered) return;
+      if (window.innerHeight < window.innerWidth && window.innerWidth <= 768) {
+        // Landscape on mobile — try fullscreen
+        fullscreenTriggered = true;
+        enterFullscreen();
+      }
+    }
+
+    // Listen for orientation changes
+    if (screen.orientation) {
+      screen.orientation.addEventListener('change', checkOrientation);
+    }
+    // Fallback: resize also catches orientation changes
+    window.addEventListener('resize', checkOrientation);
+
+    // If user manually exits fullscreen, reset so they can re-enter voluntarily
+    document.addEventListener('fullscreenchange', function() {
+      if (!document.fullscreenElement) {
+        // User exited — don't auto-enter again, but allow button
+      }
+    });
 
     function showSlide(index) {
       slides.forEach((s, i) => {
