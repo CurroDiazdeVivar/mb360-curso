@@ -6,6 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.json">
   <title>🚀 Curso IA — MB360</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap');
@@ -458,9 +459,10 @@
 <div class="rotate-prompt" id="rotatePrompt" onclick="launchPresentation()">
   <div class="icon">📱</div>
   <h2>Gira el móvil en horizontal</h2>
-  <div class="sub">Esta presentación está diseñada en formato 16:9 para una experiencia óptima en apaisado.</div>
+  <div class="sub">Esta presentación está diseñada en formato 16:9. Gira el móvil y toca para empezar.</div>
   <div class="tap-hint">👆 Toca para empezar</div>
-  <div class="note">Se abrirá en pantalla completa · Sin navegador · Como una app</div>
+  <div class="note">Android: pantalla completa automática · iOS: pulsa y se oculta el navegador<br>
+  Para experiencia sin navegador en iOS: <strong>Compartir → Añadir a Pantalla de Inicio</strong></div>
 </div>
 
 <div class="progress-bar" id="progress-bar"></div>
@@ -889,172 +891,128 @@
 <div class="nav-hint">
   <span><span class="key">←</span> <span class="key">→</span> Navegar</span>
   <span>·</span>
-  <span><span class="key">F</span> Fullscreen</span>
-  <span>·</span>
-  <span><span class="key">Esc</span> Salir</span>
+  <span><span class="key">F</span> Pantalla completa</span>
 </div>
 
 <script>
-    (function() {
-      const slides = document.querySelectorAll('.slide');
-      const total = slides.length;
-      let current = 0;
-      let launched = false;
+  (function() {
+    const slides = document.querySelectorAll('.slide');
+    const total = slides.length;
+    let current = 0;
+    let launched = false;
 
-      const progressBar = document.getElementById('progress-bar');
-      const slideNumber = document.getElementById('slide-number');
-      const fsToggle = document.getElementById('fsToggle');
+    const progressBar = document.getElementById('progress-bar');
+    const slideNumber = document.getElementById('slide-number');
 
-      function tryFullscreen() {
-        const el = document.documentElement;
-        const fs = el.requestFullscreen?.() ||
-                   el.webkitRequestFullscreen?.() ||
-                   el.msRequestFullscreen?.();
-        if (fs && fs.then) {
-          fs.catch(() => {
-            scrollTo(0, 1);
-          });
-        } else {
-          scrollTo(0, 1);
-        }
-        return fs;
-      }
+    // ── Fullscreen (Android) + iOS fallback ──
+    function enterFS() {
+      const el = document.documentElement;
+      // Android Chrome: works with user gesture
+      const p = el.requestFullscreen?.() ||
+               el.webkitRequestFullscreen?.();
+      if (p && p.catch) p.catch(() => {});
+      // iOS Safari: no fullscreen API for documentElement.
+      // Best we can do: scrollTo(0,0) after orientation change,
+      // and use viewport-fit=cover + safe-area-inset.
+      // Real solution: "Add to Home Screen" (PWA mode).
+    }
 
-      function exitFullscreen() {
-        const d = document;
-        return (d.exitFullscreen && d.exitFullscreen()) ||
-               (d.webkitExitFullscreen && d.webkitExitFullscreen()) ||
-               (d.msExitFullscreen && d.msExitFullscreen());
-      }
+    function isFS() {
+      return !!(document.fullscreenElement ||
+                document.webkitFullscreenElement);
+    }
 
-      function isFullscreen() {
-        return !!(document.fullscreenElement ||
-                  document.webkitFullscreenElement ||
-                  document.msFullscreenElement);
-      }
+    // ── Launch: user tap → start presentation ──
+    window.launchPresentation = function() {
+      if (launched) return;
+      launched = true;
 
-      function updateFsIcon() {
-        if (!fsToggle) return;
-        fsToggle.textContent = isFullscreen() ? '⛶' : '⛶';
-      }
+      // 1. Hide overlay
+      document.getElementById('rotatePrompt').style.display = 'none';
+      document.body.classList.add('fullscreen-mode');
 
-      // Main launch: user tap -> fullscreen -> show slides
-      window.launchPresentation = function() {
-        if (launched) return;
-        launched = true;
+      // 2. Attempt fullscreen (Android) or scroll (iOS)
+      enterFS();
 
+      // 3. iOS trick: body 1px taller + scrollTo hides Safari chrome
+      document.body.style.height = 'calc(100dvh + 1px)';
+      window.scrollTo(0, 0);
+
+      // 4. Force re-check after UI settles
+      setTimeout(() => { window.scrollTo(0, 0); }, 300);
+    };
+
+    // ── Auto-detect landscape ──
+    function checkAuto() {
+      if (launched) return;
+      const isLandscape = window.innerHeight < window.innerWidth;
+      if (isLandscape && window.innerWidth <= 768) {
+        // Mobile landscape – hide overlay automatically
         document.getElementById('rotatePrompt').style.display = 'none';
         document.body.classList.add('fullscreen-mode');
-
-        tryFullscreen();
-        setTimeout(() => { scrollTo(0, 1); }, 100);
-        setTimeout(() => { scrollTo(0, 1); }, 500);
-        updateFsIcon();
-      };
-
-      // Auto-detect: if landscape or fullscreen, hide overlay
-      function autoDetect() {
-        if (launched) return;
-        const isLandscape = window.innerHeight < window.innerWidth;
-        if (isLandscape) {
-          document.getElementById('rotatePrompt').style.display = 'none';
-          document.body.classList.add('fullscreen-mode');
-          launched = true;
-          tryFullscreen();
-          setTimeout(() => { scrollTo(0, 1); }, 100);
-          setTimeout(() => { scrollTo(0, 1); }, 500);
-          updateFsIcon();
-        }
+        launched = true;
+        document.body.style.height = 'calc(100dvh + 1px)';
+        window.scrollTo(0, 0);
+        enterFS();
       }
-      autoDetect();
+    }
 
-      // Listen for orientation changes
-      if (screen.orientation) {
-        screen.orientation.addEventListener('change', autoDetect);
-      }
-      window.addEventListener('resize', autoDetect);
+    if (screen.orientation) {
+      screen.orientation.addEventListener('change', checkAuto);
+    }
+    window.addEventListener('resize', checkAuto);
 
-      // Fullscreen toggle button
-      if (fsToggle) {
-        fsToggle.addEventListener('click', function() {
-          if (isFullscreen()) {
-            exitFullscreen();
-          } else {
-            tryFullscreen();
-          }
-          updateFsIcon();
-        });
-      }
-
-      // Track fullscreen changes
-      document.addEventListener('fullscreenchange', updateFsIcon);
-      document.addEventListener('webkitfullscreenchange', updateFsIcon);
-      document.addEventListener('msfullscreenchange', updateFsIcon);
-
-      function showSlide(index) {
-        slides.forEach((s, i) => {
-          s.classList.remove('active', 'prev');
-          if (i === index) s.classList.add('active');
-          else if (i < index) s.classList.add('prev');
-        });
-        progressBar.style.width = ((index + 1) / total * 100) + '%';
-        slideNumber.textContent = (index + 1) + ' / ' + total;
-        current = index;
-      }
-
-      function next() {
-        if (current < total - 1) showSlide(current + 1);
-      }
-      function prev() {
-        if (current > 0) showSlide(current - 1);
-      }
-
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
-          e.preventDefault();
-          next();
-        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-          e.preventDefault();
-          prev();
-        } else if (e.key === 'Escape' || e.key === 'f' || e.key === 'F') {
-          if (e.key === 'F' || e.key === 'f') {
-            e.preventDefault();
-            if (isFullscreen()) exitFullscreen();
-            else tryFullscreen();
-            updateFsIcon();
-          } else if (e.key === 'Escape' && isFullscreen()) {
-            exitFullscreen();
-            updateFsIcon();
-          }
-        }
+    // ── Slide navigation ──
+    function showSlide(index) {
+      slides.forEach((s, i) => {
+        s.classList.remove('active', 'prev');
+        if (i === index) s.classList.add('active');
+        else if (i < index) s.classList.add('prev');
       });
+      progressBar.style.width = ((index + 1) / total * 100) + '%';
+      slideNumber.textContent = (index + 1) + ' / ' + total;
+      current = index;
+    }
 
-      // Touch support for mobile
-      let touchStartX = 0;
-      document.addEventListener('touchstart', function(e) {
-        touchStartX = e.changedTouches[0].screenX;
-      });
-      document.addEventListener('touchend', function(e) {
-        const diff = touchStartX - e.changedTouches[0].screenX;
-        if (Math.abs(diff) > 50) {
-          if (diff > 0) next();
-          else prev();
-        }
-      });
+    function next() { if (current < total - 1) showSlide(current + 1); }
+    function prev() { if (current > 0) showSlide(current - 1); }
 
-      // Scroll-wheel navigation
-      let wheelTimeout;
-      document.addEventListener('wheel', function(e) {
+    // ── Keyboard ──
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+        e.preventDefault(); next();
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault(); prev();
+      } else if (e.key === 'f' || e.key === 'F') {
         e.preventDefault();
-        if (wheelTimeout) return;
-        wheelTimeout = setTimeout(() => { wheelTimeout = null; }, 600);
-        if (e.deltaY > 0 || e.deltaX > 0) next();
-        else prev();
-      }, { passive: false });
+        if (isFS()) {
+          document.exitFullscreen?.();
+        } else {
+          enterFS();
+        }
+      }
+    });
 
-      showSlide(0);
-    })();
-  </script>
+    // ── Touch swipe ──
+    let tx = 0;
+    document.addEventListener('touchstart', e => { tx = e.changedTouches[0].screenX; });
+    document.addEventListener('touchend', e => {
+      const d = tx - e.changedTouches[0].screenX;
+      if (Math.abs(d) > 50) d > 0 ? next() : prev();
+    });
+
+    // ── Wheel ──
+    let wt;
+    document.addEventListener('wheel', function(e) {
+      e.preventDefault();
+      if (wt) return;
+      wt = setTimeout(() => { wt = null; }, 600);
+      if (e.deltaY > 0 || e.deltaX > 0) next(); else prev();
+    }, { passive: false });
+
+    showSlide(0);
+  })();
+</script>
 
 </body>
 </html>

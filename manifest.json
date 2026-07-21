@@ -1,0 +1,10 @@
+{
+  "name": "Curso IA MB360",
+  "short_name": "MB360 IA",
+  "start_url": "Guia MB360.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "scope": ".",
+  "description": "Curso de introducción a la IA para la agencia MB360",
+  "icons": []
+}
