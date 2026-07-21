@@ -2,14 +2,17 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
   <title>🚀 Curso IA — MB360</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap');
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    /* Rotate prompt for mobile */
+    /* Rotate prompt for mobile — fullscreen entry */
     .rotate-prompt {
       display: none;
       position: fixed;
@@ -22,6 +25,9 @@
       flex-direction: column;
       text-align: center;
       padding: 40px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
     .rotate-prompt .icon {
       font-size: 4rem;
@@ -32,35 +38,40 @@
       font-size: 1.3rem;
       font-weight: 600;
       color: #c0c0d0;
-      max-width: 280px;
+      max-width: 300px;
       line-height: 1.5;
     }
-    .rotate-prompt p {
+    .rotate-prompt .sub {
       font-size: 0.85rem;
       color: #606070;
-      margin-top: 8px;
+      margin-top: 12px;
       max-width: 300px;
+      line-height: 1.5;
     }
-    .rotate-prompt .fullscreen-btn {
-      margin-top: 24px;
-      padding: 14px 32px;
+    .rotate-prompt .tap-hint {
+      margin-top: 32px;
+      padding: 16px 40px;
       background: linear-gradient(135deg, #00d4ff, #7b2ff7);
-      border: none;
-      border-radius: 12px;
-      color: #fff;
-      font-size: 1rem;
+      border-radius: 16px;
+      font-size: 1.1rem;
       font-weight: 700;
-      font-family: 'Inter', sans-serif;
-      cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 4px 20px rgba(123, 47, 247, 0.3);
+      color: #fff;
+      box-shadow: 0 4px 30px rgba(123, 47, 247, 0.4);
+      animation: pulse-btn 2s ease-in-out infinite;
+      transition: transform 0.2s;
     }
-    .rotate-prompt .fullscreen-btn:hover {
-      transform: scale(1.05);
-      box-shadow: 0 6px 30px rgba(123, 47, 247, 0.5);
+    .rotate-prompt .tap-hint:active {
+      transform: scale(0.95);
     }
-    .rotate-prompt .fullscreen-btn:active {
-      transform: scale(0.97);
+    @keyframes pulse-btn {
+      0%, 100% { box-shadow: 0 4px 30px rgba(123, 47, 247, 0.4); }
+      50% { box-shadow: 0 4px 50px rgba(0, 212, 255, 0.6); }
+    }
+    .rotate-prompt .note {
+      font-size: 0.7rem;
+      color: #404050;
+      margin-top: 20px;
+      max-width: 280px;
     }
     @keyframes rotate-phone {
       0%, 100% { transform: rotate(0deg); }
@@ -70,6 +81,18 @@
     @media (max-width: 768px) and (orientation: portrait) {
       .rotate-prompt { display: flex; }
       body > *:not(.rotate-prompt) { display: none; }
+    }
+    /* Also show if not in fullscreen on mobile */
+    @media (max-width: 768px) {
+      .rotate-prompt.show-on-landscape {
+        display: flex;
+      }
+      body.fullscreen-mode .rotate-prompt.show-on-landscape {
+        display: none;
+      }
+      body.fullscreen-mode > *:not(.rotate-prompt) {
+        display: revert;
+      }
     }
 
     body {
@@ -407,11 +430,12 @@
 </head>
 <body>
 
-<div class="rotate-prompt">
+<div class="rotate-prompt" id="rotatePrompt" onclick="launchPresentation()">
   <div class="icon">📱</div>
   <h2>Gira el móvil en horizontal</h2>
-  <p>Esta presentación está diseñada en formato 16:9 para una experiencia óptima en apaisado.</p>
-  <button class="fullscreen-btn" onclick="enterFullscreen()">⛶ Ver en pantalla completa</button>
+  <div class="sub">Esta presentación está diseñada en formato 16:9 para una experiencia óptima en apaisado.</div>
+  <div class="tap-hint">👆 Toca para empezar</div>
+  <div class="note">Se abrirá en pantalla completa · Sin navegador · Como una app</div>
 </div>
 
 <div class="progress-bar" id="progress-bar"></div>
@@ -846,48 +870,53 @@
     const slides = document.querySelectorAll('.slide');
     const total = slides.length;
     let current = 0;
-    let fullscreenTriggered = false;
+    let launched = false;
 
     const progressBar = document.getElementById('progress-bar');
     const slideNumber = document.getElementById('slide-number');
 
-    function enterFullscreen() {
+    // Main launch: user tap → fullscreen → show slides
+    window.launchPresentation = function() {
+      if (launched) return;
+      launched = true;
+
       const el = document.documentElement;
-      if (el.requestFullscreen) {
-        el.requestFullscreen().catch(() => {});
-      } else if (el.webkitRequestFullscreen) {
-        el.webkitRequestFullscreen();
-      } else if (el.msRequestFullscreen) {
-        el.msRequestFullscreen();
+      const fsPromise = (el.requestFullscreen && el.requestFullscreen()) ||
+                        (el.webkitRequestFullscreen && el.webkitRequestFullscreen()) ||
+                        (el.msRequestFullscreen && el.msRequestFullscreen());
+
+      // Hide the overlay
+      document.getElementById('rotatePrompt').style.display = 'none';
+      document.body.classList.add('fullscreen-mode');
+
+      // If fullscreen API not available (iOS), just continue
+      if (!fsPromise) {
+        // iOS fallback: use scroll trick to hide Safari chrome
+        window.scrollTo(0, 1);
+      }
+    };
+
+    // Auto-detect: if somehow we're already in fullscreen or landscape, hide overlay
+    function autoDetect() {
+      if (launched) return;
+      const isLandscape = window.innerHeight < window.innerWidth;
+      const isFullscreen = document.fullscreenElement ||
+                           document.webkitFullscreenElement ||
+                           document.msFullscreenElement;
+      if (isFullscreen || (isLandscape && window.innerWidth <= 768)) {
+        // Already good — hide overlay
+        document.getElementById('rotatePrompt').style.display = 'none';
+        document.body.classList.add('fullscreen-mode');
+        launched = true;
       }
     }
-
-    // Expose for inline onclick
-    window.enterFullscreen = enterFullscreen;
-
-    // Auto-fullscreen on landscape orientation (once)
-    function checkOrientation() {
-      if (fullscreenTriggered) return;
-      if (window.innerHeight < window.innerWidth && window.innerWidth <= 768) {
-        // Landscape on mobile — try fullscreen
-        fullscreenTriggered = true;
-        enterFullscreen();
-      }
-    }
+    autoDetect();
 
     // Listen for orientation changes
     if (screen.orientation) {
-      screen.orientation.addEventListener('change', checkOrientation);
+      screen.orientation.addEventListener('change', autoDetect);
     }
-    // Fallback: resize also catches orientation changes
-    window.addEventListener('resize', checkOrientation);
-
-    // If user manually exits fullscreen, reset so they can re-enter voluntarily
-    document.addEventListener('fullscreenchange', function() {
-      if (!document.fullscreenElement) {
-        // User exited — don't auto-enter again, but allow button
-      }
-    });
+    window.addEventListener('resize', autoDetect);
 
     function showSlide(index) {
       slides.forEach((s, i) => {
