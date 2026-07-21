@@ -346,33 +346,118 @@
   <img class="section-img" src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&q=80" alt="AI Agent concept" loading="lazy">
 
   <h3>Definición sencilla</h3>
-  <p>Un agente de IA es como un <strong>becario digital</strong> que:</p>
-  <ul>
-    <li>No necesita dormir — <strong>trabaja 24/7</strong></li>
-    <li>Lee, escribe, busca información, envía emails</li>
-    <li>Se le puede enseñar a hacer tareas <strong>repetitivas</strong></li>
-    <li>Y lo más importante: <strong>entiende el contexto de vuestra agencia</strong></li>
-  </ul>
 
-  <h3>No es "otro ChatGPT"</h3>
+  <p>Un agente de IA es como un <strong>recepcionista de hotel</strong>. Tú llegas y le pides algo:</p>
+
+  <blockquote>
+    <p><strong>Tú:</strong> "Necesito una habitación tranquila, que me despierten a las 7:00, un taxi a las 8:30, y que manden flores a la habitación 412."</p>
+  </blockquote>
+
+  <p>El recepcionista <strong>no hace todo eso con su propio cuerpo</strong>. Lo que hace es:</p>
+  <ol>
+    <li><strong>Entiende</strong> lo que pides (usa su cerebro)</li>
+    <li><strong>Decide</strong> cómo organizarlo</li>
+    <li><strong>Delega</strong> al botones (sub-agente), llama a cocina (herramienta), usa el sistema de reservas (MCP)</li>
+  </ol>
+
+  <p>El recepcionista es el <strong>agente</strong>. Su cerebro es el <strong>LLM</strong>. Sus herramientas (teléfono, ordenador, sistema de reservas) son las <strong>skills</strong> o <strong>MCPs</strong>. Los empleados a los que da órdenes son los <strong>sub-agentes</strong>.</p>
+
+  <hr>
+
+  <h3>Desglosemos: LLM vs Agente</h3>
+
   <table>
     <thead>
-      <tr><th>ChatGPT / Copilot</th><th>Agente de IA (Hermes)</th></tr>
+      <tr><th></th><th>Solo un LLM (ChatGPT)</th><th>Agente de IA (con LLM dentro)</th></tr>
     </thead>
     <tbody>
-      <tr><td>Respondes tú, escribe él</td><td><strong>Él solo</strong> ejecuta tareas</td></tr>
-      <tr><td>Conversación suelta</td><td>Sigue <strong>órdenes complejas</strong></td></tr>
-      <tr><td>Se olvida de todo al cerrar</td><td>Tiene <strong>memoria persistente</strong></td></tr>
-      <tr><td>No usa tus herramientas</td><td>Se conecta a <strong>tus emails, archivos, web</strong></td></tr>
-      <tr><td>No automatiza</td><td>Programa <strong>tareas recurrentes</strong></td></tr>
+      <tr><td>🧠</td><td>Tiene <strong>cerebro</strong> pero no tiene manos</td><td>Tiene <strong>cerebro + manos + agenda</strong></td></tr>
+      <tr><td>🗣️</td><td>Le dices algo y <strong>responde</strong></td><td>Le dices algo y <strong>lo hace</strong></td></tr>
+      <tr><td>🔧</td><td>No puede tocar nada</td><td>Se conecta a <strong>tus herramientas reales</strong></td></tr>
+      <tr><td>🧩</td><td>Una conversación y se acaba</td><td>Puede <strong>decidir por sí mismo</strong> qué pasos seguir</td></tr>
+      <tr><td>💾</td><td>Se olvida al cerrar la pestaña</td><td>Tiene <strong>memoria</strong> (sabe quién eres, qué hicisteis ayer)</td></tr>
     </tbody>
   </table>
 
-  <h3>Ejemplo real</h3>
+  <div class="highlight-box">
+    <div class="label">🧠 El LLM es el cerebro</div>
+    <p>Solo piensa, solo genera texto.</p>
+  </div>
+
+  <div class="highlight-box">
+    <div class="label">🤖 El agente es la persona completa</div>
+    <p>Tiene un cerebro (LLM), manos (skills/tools), ojos (lee archivos, navega por web), agenda (cronjobs), y puede coordinar a otros (sub-agentes).</p>
+  </div>
+
+  <hr>
+
+  <h3>¿Qué es un MCP?</h3>
+
+  <p><strong>MCP</strong> (Model Context Protocol) es como un <strong>enchufe universal</strong> para que el agente se conecte a herramientas externas.</p>
+
+  <p>Imagina que cada herramienta tiene su propio tipo de enchufe:</p>
+  <ul>
+    <li>Gmail usa un enchufe</li>
+    <li>Google Drive usa otro</li>
+    <li>La base de datos de clientes usa otro distinto</li>
+  </ul>
+
+  <p>El MCP es un <strong>estándar (como el USB-C)</strong> para que todas las herramientas hablen el mismo idioma. Así el agente se conecta a cualquiera sin tener que aprender un idioma diferente para cada una.</p>
+
+  <div class="highlight-box">
+    <div class="label">🔌 En la práctica</div>
+    <p>Un MCP le da al agente acceso a leer tu Gmail, buscar en Google Drive, consultar tu calendario o manejar tu base de datos de clientes. Todo con el mismo sistema de enchufe.</p>
+  </div>
+
+  <hr>
+
+  <h3>Skills: las manos del agente</h3>
+
+  <p>Si el LLM es el cerebro, las <strong>skills</strong> son las manos. Una skill es un conjunto de instrucciones escritas que le enseñan al agente a hacer algo concreto:</p>
+
+  <ul>
+    <li><strong>Skill de email:</strong> le enseña a redactar, enviar y programar correos</li>
+    <li><strong>Skill de informes:</strong> le enseña a buscar noticias, generar HTML y subirlo a GitHub</li>
+    <li><strong>Skill de investigación:</strong> le enseña a buscar en internet, resumir artículos y guardarlos en Obsidian</li>
+  </ul>
+
+  <p>Cada skill es como un <strong>manual de procedimientos</strong> para una tarea específica. Sin skills, el agente tiene cerebro pero no sabe <em>cómo</em> hacer las cosas.</p>
+
+  <hr>
+
+  <h3>Sub-agentes: delegar como en una oficina</h3>
+
+  <p>El agente principal puede crear <strong>sub-agentes temporales</strong> para tareas específicas. Igual que un recepcionista no friega los platos él mismo, sino que se lo pide al camarero:</p>
+
+  <blockquote>
+    <p><strong>Tú:</strong> "Investiga las últimas 5 campañas de la competencia y haz un resumen"</p>
+    <p><strong>Agente:</strong> Crea un sub-agente que busca en Google, otro que lee los resultados y otro que escribe el resumen. Luego junta todo y te lo entrega.</p>
+  </blockquote>
+
+  <p>Cada sub-agente es como un <strong>becario con una tarea muy concreta</strong>. Trabaja en su propia burbuja, no se distrae, y al terminar desaparece. El agente principal coordina todo.</p>
+
+  <hr>
+
+  <h3>Ejemplo real de un agente trabajando</h3>
+
   <blockquote>
     <p><strong>Tú:</strong> "Hermes, redacta un email para todos los inscritos en La Salinera, diles que el sábado hay recogida de dorsales a las 8:00, mándalo en tandas de 25 con copia oculta, y programa un recordatorio para el viernes."</p>
-    <p><strong>Yo:</strong> Lo hago. Sin más instrucciones.</p>
   </blockquote>
+
+  <p><strong>Lo que pasa por dentro:</strong></p>
+  <ol>
+    <li>🧠 <strong>LLM</strong> entiende la petición</li>
+    <li>📋 <strong>Agente</strong> decide: primero redactar, luego enviar, luego programar recordatorio</li>
+    <li>✍️ Usa su <strong>skill de email</strong> para redactar</li>
+    <li>👥 Crea un <strong>sub-agente</strong> para dividir la lista en tandas de 25</li>
+    <li>📤 Usa el <strong>MCP de Gmail</strong> para enviar los correos uno a uno</li>
+    <li>📅 Programa un <strong>cronjob</strong> (recordatorio automático) para el viernes</li>
+  </ol>
+
+  <div class="highlight-box">
+    <div class="label">🎯 Tú solo ves el resultado</div>
+    <p>Todo lo demás lo gestiona él.</p>
+  </div>
 </section>
 
 <hr>
